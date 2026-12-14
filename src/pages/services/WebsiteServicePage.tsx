@@ -1,40 +1,30 @@
-import { useEffect } from "react";
-import Navbar from "../../imports/HeroSection-1/index";
-import CTASection from "../../imports/Section-13/index";
-import FooterSection from "../../imports/Section-17/index";
+import PageShell from "../../components/site/PageShell";
+import { Container } from "../../components/site/ui";
 import TiltCard from "../../imports/TiltCard";
 
 export default function WebsiteServicePage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
-    <div className="bg-[#141414] w-full min-w-[1440px] flex flex-col items-center overflow-x-hidden text-white">
-      {/* Navbar wrapper */}
-      <div className="relative w-[1440px] h-[120px] shrink-0 overflow-hidden">
-        <Navbar />
-      </div>
+    <PageShell cta={{ title: "Ready to build your online presence?", highlightWord: "online presence" }}>
 
       {/* Hero and Details container */}
-      <div className="relative w-[1440px] py-[80px] px-[40px] flex flex-col items-start bg-[#141414] shrink-0">
-        <p className="font-['Inter_Tight',sans-serif] font-normal text-[#ffa62a] text-[16px] uppercase tracking-widest mb-[16px]">
+      <Container className="flex flex-col items-start py-14 lg:py-20">
+        <p className="font-['Inter_Tight',sans-serif] font-normal text-[#ffa62a] text-[13px] lg:text-[16px] uppercase tracking-widest mb-[16px]">
           Service / Design & Development
         </p>
-        <h1 className="font-['Inter_Tight',sans-serif] text-[48px] leading-tight font-normal mb-[24px]">
+        <h1 className="font-['Inter_Tight',sans-serif] text-[34px] sm:text-[44px] lg:text-[48px] leading-tight font-normal mb-[24px]">
           Custom Website Design & Development
         </h1>
-        <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[18px] max-w-[850px] mb-[64px] leading-relaxed">
+        <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] lg:text-[18px] max-w-[850px] mb-10 lg:mb-16 leading-relaxed">
           From sleek and trendy designs to seamless functionality, we deliver to your needs. Our expert team of designers combines creative flair with technical expertise to deliver custom websites that capture the essence of your business. We build completely custom sites from scratch, driving organic engagement, establishing trust, and fostering growth.
         </p>
 
         {/* 3 Core Value Cards */}
-        <div className="flex gap-[24px] w-full justify-between items-stretch mb-[80px]">
-          <TiltCard className="flex-1 border border-[#3b3b3b] p-[32px] rounded-[6px] bg-[rgba(255,255,255,0.02)] flex flex-col hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-6 w-full items-stretch mb-14 lg:mb-20">
+          <TiltCard className="border border-[#3b3b3b] p-6 lg:p-8 rounded-[6px] bg-[rgba(255,255,255,0.02)] flex flex-col hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
             <span className="font-['Inter_Tight',sans-serif] text-[#ffa62a] text-[14px] uppercase mb-[12px] tracking-wide">
               01 / Originality
             </span>
-            <h2 className="font-['Inter_Tight',sans-serif] text-[28px] font-semibold mb-[16px]">
+            <h2 className="font-['Inter_Tight',sans-serif] text-[22px] lg:text-[28px] font-semibold mb-[16px]">
               Bespoke Custom UI
             </h2>
             <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] leading-relaxed">
@@ -42,11 +32,11 @@ export default function WebsiteServicePage() {
             </p>
           </TiltCard>
 
-          <TiltCard className="flex-1 border border-[#3b3b3b] p-[32px] rounded-[6px] bg-[rgba(255,255,255,0.02)] flex flex-col hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
+          <TiltCard className="border border-[#3b3b3b] p-6 lg:p-8 rounded-[6px] bg-[rgba(255,255,255,0.02)] flex flex-col hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
             <span className="font-['Inter_Tight',sans-serif] text-[#ffa62a] text-[14px] uppercase mb-[12px] tracking-wide">
               02 / Conversion
             </span>
-            <h2 className="font-['Inter_Tight',sans-serif] text-[28px] font-semibold mb-[16px]">
+            <h2 className="font-['Inter_Tight',sans-serif] text-[22px] lg:text-[28px] font-semibold mb-[16px]">
               Conversion Focus
             </h2>
             <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] leading-relaxed">
@@ -54,11 +44,11 @@ export default function WebsiteServicePage() {
             </p>
           </TiltCard>
 
-          <TiltCard className="flex-1 border border-[#3b3b3b] p-[32px] rounded-[6px] bg-[rgba(255,255,255,0.02)] flex flex-col hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
+          <TiltCard className="border border-[#3b3b3b] p-6 lg:p-8 rounded-[6px] bg-[rgba(255,255,255,0.02)] flex flex-col hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
             <span className="font-['Inter_Tight',sans-serif] text-[#ffa62a] text-[14px] uppercase mb-[12px] tracking-wide">
               03 / Performance
             </span>
-            <h2 className="font-['Inter_Tight',sans-serif] text-[28px] font-semibold mb-[16px]">
+            <h2 className="font-['Inter_Tight',sans-serif] text-[22px] lg:text-[28px] font-semibold mb-[16px]">
               High-Speed Execution
             </h2>
             <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] leading-relaxed">
@@ -68,15 +58,15 @@ export default function WebsiteServicePage() {
         </div>
 
         {/* The Codebase & Design System */}
-        <div className="w-full border-t border-[#2d2d2d] pt-[80px] mb-[80px]">
-          <h2 className="font-['Inter_Tight',sans-serif] text-[36px] font-normal mb-[16px] text-white">
+        <div className="w-full border-t border-[#2d2d2d] pt-14 lg:pt-20 mb-14 lg:mb-20">
+          <h2 className="font-['Inter_Tight',sans-serif] text-[28px] lg:text-[36px] font-normal mb-[16px] text-white">
             The Codebase & Design System
           </h2>
-          <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] max-w-[650px] mb-[48px]">
+          <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] max-w-[650px] mb-8 lg:mb-12">
             We deploy strict visual guidelines and code optimization standards to ensure your site is secure, responsive, and easy to maintain.
           </p>
 
-          <div className="grid grid-cols-2 gap-[40px] w-full">
+          <div className="grid gap-8 md:grid-cols-2 lg:gap-10 w-full">
             <div className="flex gap-[20px] items-start">
               <div className="p-[10px] rounded-[6px] bg-[rgba(255,166,42,0.05)] border border-[rgba(255,166,42,0.1)] text-[#ffa62a] mt-[4px]">
                 <svg className="size-[20px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -144,16 +134,16 @@ export default function WebsiteServicePage() {
         </div>
 
         {/* Websites We Build */}
-        <div className="w-full border-t border-[#2d2d2d] pt-[80px]">
-          <h2 className="font-['Inter_Tight',sans-serif] text-[36px] font-normal mb-[16px] text-white">
+        <div className="w-full border-t border-[#2d2d2d] pt-14 lg:pt-20">
+          <h2 className="font-['Inter_Tight',sans-serif] text-[28px] lg:text-[36px] font-normal mb-[16px] text-white">
             Websites We Build
           </h2>
-          <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] max-w-[650px] mb-[48px]">
+          <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] max-w-[650px] mb-8 lg:mb-12">
             We construct original digital frameworks customized to your target audience and user experience goals.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px] w-full">
-            <TiltCard className="border border-[#2d2d2d] p-[28px] rounded-[6px] bg-[rgba(255,255,255,0.01)] hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 w-full">
+            <TiltCard className="border border-[#2d2d2d] p-6 lg:p-7 rounded-[6px] bg-[rgba(255,255,255,0.01)] hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
               <h3 className="font-['Inter_Tight',sans-serif] text-[20px] text-[#ffa62a] mb-[12px] font-semibold">
                 Corporate & Authority Sites
               </h3>
@@ -162,7 +152,7 @@ export default function WebsiteServicePage() {
               </p>
             </TiltCard>
 
-            <TiltCard className="border border-[#2d2d2d] p-[28px] rounded-[6px] bg-[rgba(255,255,255,0.01)] hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
+            <TiltCard className="border border-[#2d2d2d] p-6 lg:p-7 rounded-[6px] bg-[rgba(255,255,255,0.01)] hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
               <h3 className="font-['Inter_Tight',sans-serif] text-[20px] text-[#ffa62a] mb-[12px] font-semibold">
                 Local Service Business Sites
               </h3>
@@ -171,7 +161,7 @@ export default function WebsiteServicePage() {
               </p>
             </TiltCard>
 
-            <TiltCard className="border border-[#2d2d2d] p-[28px] rounded-[6px] bg-[rgba(255,255,255,0.01)] hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
+            <TiltCard className="border border-[#2d2d2d] p-6 lg:p-7 rounded-[6px] bg-[rgba(255,255,255,0.01)] hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
               <h3 className="font-['Inter_Tight',sans-serif] text-[20px] text-[#ffa62a] mb-[12px] font-semibold">
                 Interactive SaaS Landing Sites
               </h3>
@@ -180,7 +170,7 @@ export default function WebsiteServicePage() {
               </p>
             </TiltCard>
 
-            <TiltCard className="border border-[#2d2d2d] p-[28px] rounded-[6px] bg-[rgba(255,255,255,0.01)] hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
+            <TiltCard className="border border-[#2d2d2d] p-6 lg:p-7 rounded-[6px] bg-[rgba(255,255,255,0.01)] hover:border-[#ffa62a] transition-all duration-300 glow-card-gold">
               <h3 className="font-['Inter_Tight',sans-serif] text-[20px] text-[#ffa62a] mb-[12px] font-semibold">
                 E-commerce Brand Stores
               </h3>
@@ -190,17 +180,7 @@ export default function WebsiteServicePage() {
             </TiltCard>
           </div>
         </div>
-      </div>
-
-      {/* CTA section */}
-      <div className="relative w-[1440px] h-auto shrink-0">
-        <CTASection title="Ready to build your online presence?" ctaText="Talk with us" />
-      </div>
-
-      {/* Footer section */}
-      <div className="relative w-[1440px] h-[640px] shrink-0">
-        <FooterSection />
-      </div>
-    </div>
+      </Container>
+    </PageShell>
   );
 }

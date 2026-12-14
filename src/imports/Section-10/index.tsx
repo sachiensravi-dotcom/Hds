@@ -21,7 +21,7 @@ const steps = [
 
 export default function Section() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const startTimer = () => {
     if (timerRef.current) clearInterval(timerRef.current);
@@ -43,59 +43,50 @@ export default function Section() {
   };
 
   return (
-    <div className="bg-[#141414] relative w-full pt-[100px] pb-[80px] px-[40px] flex flex-col items-start select-none" data-name="Section">
-      {/* Tagline */}
-      <p className="font-geist-mono font-normal leading-[normal] text-[#989898] text-[16px] uppercase tracking-widest mb-[24px]">
-        Our process
-      </p>
+    <section className="bg-[#141414] py-16 lg:pb-20 lg:pt-[100px]" data-name="Section">
+      <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10">
+        <p className="font-geist-mono text-[13px] lg:text-[16px] uppercase tracking-widest text-[#989898]">Our process</p>
 
-      {/* Description paragraph with fade transition */}
-      <div className="relative w-full max-w-[1000px] h-[130px] mb-[64px]">
-        {steps.map((step, idx) => (
-          <p 
-            key={idx}
-            className={`absolute top-0 left-0 font-['Inter_Tight',sans-serif] leading-relaxed not-italic text-[36px] text-white transition-all duration-500 ease-in-out ${
-              activeIndex === idx ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-2 scale-[0.98] pointer-events-none"
-            }`}
-          >
-            {step.desc}
-          </p>
-        ))}
-      </div>
-
-      {/* Tab List */}
-      <div className="w-full relative pt-[24px]" data-name="tab list">
-        {/* Progress Bar Track */}
-        <div className="absolute top-0 left-0 h-[3px] bg-[rgba(255,255,255,0.1)] w-full" />
-        <div 
-          className="absolute top-0 h-[3px] bg-[#ffa62a] transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1)"
-          style={{
-            width: "25%",
-            left: `${activeIndex * 25}%`
-          }}
-        />
-
-        {/* Tab triggers */}
-        <div className="flex w-full items-center justify-between">
+        {/* Step descriptions share one grid cell so the height never jumps */}
+        <div className="mt-6 grid max-w-[1000px]">
           {steps.map((step, idx) => (
-            <div 
-              key={idx} 
-              onClick={() => handleTabClick(idx)}
-              className="flex-[1_0_0] text-start cursor-pointer group"
+            <p
+              key={idx}
+              aria-hidden={activeIndex !== idx}
+              className={`[grid-area:1/1] font-['Inter_Tight',sans-serif] text-[22px] leading-snug text-white transition-all duration-500 sm:text-[28px] lg:text-[36px] lg:leading-relaxed ${
+                activeIndex === idx ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+              }`}
             >
-              <p 
-                className={`font-geist-mono font-medium leading-[normal] text-[16px] uppercase whitespace-nowrap transition-colors duration-300 ${
-                  activeIndex === idx 
-                    ? "text-white" 
-                    : "text-[#8f8f8f] group-hover:text-white"
+              {step.desc}
+            </p>
+          ))}
+        </div>
+
+        {/* Steps: 2x2 grid on phones, one row with a sliding progress bar on desktop */}
+        <div className="relative mt-10 lg:mt-16 lg:pt-6" role="tablist" aria-label="Process steps">
+          <div className="absolute left-0 top-0 hidden h-[3px] w-full bg-white/10 lg:block" />
+          <div
+            className="absolute top-0 hidden h-[3px] bg-[#ffa62a] transition-all duration-500 lg:block"
+            style={{ width: "25%", left: `${activeIndex * 25}%` }}
+          />
+          <div className="grid grid-cols-2 gap-3 lg:flex lg:gap-0">
+            {steps.map((step, idx) => (
+              <button
+                key={idx}
+                type="button"
+                role="tab"
+                aria-selected={activeIndex === idx}
+                onClick={() => handleTabClick(idx)}
+                className={`border-t-2 pt-3 text-left font-geist-mono text-[12px] font-medium uppercase leading-snug transition-colors lg:flex-1 lg:border-t-0 lg:pt-0 lg:text-[16px] ${
+                  activeIndex === idx ? "border-[#ffa62a] text-white" : "border-white/10 text-[#8f8f8f] hover:text-white"
                 }`}
               >
                 {step.label}
-              </p>
-            </div>
-          ))}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

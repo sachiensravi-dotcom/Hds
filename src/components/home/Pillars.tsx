@@ -1,5 +1,5 @@
 import { Code2, Palette, Search } from "lucide-react";
-import { Container, Eyebrow, SectionTitle } from "./ui";
+import { Container, Eyebrow, SectionTitle } from "../site/ui";
 
 const PILLARS = [
   {

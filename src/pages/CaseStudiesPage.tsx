@@ -1,9 +1,7 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router";
-import HeroSection from "../imports/HeroSection-1/index";
-import TestimonialSlider from "../imports/Section-7/index";
-import CTASection from "../imports/Section-13/index";
-import FooterSection from "../imports/Section-17/index";
+import Testimonials from "../components/site/Testimonials";
+import PageShell, { PageHeader } from "../components/site/PageShell";
+import { Container } from "../components/site/ui";
 import TiltCard from "../imports/TiltCard";
 
 const lx = [
@@ -36,37 +34,24 @@ const lx = [
 export default function CaseStudiesPage() {
   const navigate = useNavigate();
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
-    <div className="bg-[#141414] w-full min-w-[1440px] flex flex-col items-center overflow-x-hidden text-white">
-      {/* Mini Hero Section */}
-      <div className="relative w-[1440px] h-[300px] shrink-0 overflow-hidden">
-        <HeroSection 
-          subtitle="Client Success Stories"
-          title="Real Results. Organic Stable Growth."
-          isMini={true}
-        />
-      </div>
+    <PageShell cta={{ title: "Ready to build your success story?", highlightWord: "success story" }}>
+      <PageHeader eyebrow="Client success stories" title="Real Results. Organic Stable Growth." />
 
-      {/* Interactive Testimonial Slider */}
-      <div className="relative w-[1440px] h-[450px] shrink-0">
-        <TestimonialSlider />
-      </div>
+      <Testimonials withLinks />
 
       {/* Grid listing section */}
-      <div className="relative w-[1440px] py-[80px] px-[40px] flex flex-col items-start bg-[#141414] shrink-0">
-        <p className="font-geist-mono font-normal text-[#989898] text-[16px] uppercase tracking-widest mb-[16px]">
+      <Container className="flex flex-col items-start py-16 lg:py-20">
+        <p className="font-geist-mono font-normal text-[#989898] text-[13px] lg:text-[16px] uppercase tracking-widest mb-[16px]">
           Client Success Stories
         </p>
-        <h2 className="font-['Inter_Tight',sans-serif] text-[48px] leading-tight font-normal mb-[64px]">
-          Real Results. Organic Stable Growth.
+        <h2 className="font-['Inter_Tight',sans-serif] text-[28px] lg:text-[36px] leading-tight font-normal mb-8 lg:mb-12">
+          Featured projects
         </h2>
 
         {/* 3 cards side-by-side */}
-        <div className="flex gap-[24px] w-full justify-between items-stretch">
+        <div className="grid gap-4 md:grid-cols-3 md:gap-6 w-full items-stretch">
           {lx.map((o) => (
             <TiltCard 
               key={o.title}
@@ -77,7 +62,7 @@ export default function CaseStudiesPage() {
                   window.open(o.url, "_blank");
                 }
               }}
-              className="case-study-card flex-1 border border-[#3b3b3b] p-[32px] rounded-[6px] bg-[rgba(255,255,255,0.02)] flex flex-col items-center text-center hover:border-[#ffa62a] cursor-pointer transition-all duration-300 group glow-card-gold"
+              className="case-study-card border border-[#3b3b3b] p-6 lg:p-8 rounded-[6px] bg-[rgba(255,255,255,0.02)] flex flex-col items-center text-center hover:border-[#ffa62a] cursor-pointer transition-all duration-300 group glow-card-gold"
             >
               <div className="flex flex-col items-center justify-center gap-[4px] mb-[24px] w-full min-h-[44px]">
                 <span className="font-['Inter_Tight',sans-serif] text-[14px] text-[#989898] uppercase">
@@ -90,7 +75,7 @@ export default function CaseStudiesPage() {
                   {o.metric}
                 </span>
               </div>
-              <h3 className="font-['Inter_Tight',sans-serif] text-[28px] font-semibold mb-[16px] text-center group-hover:text-[#ffa62a] transition-colors duration-300">
+              <h3 className="font-['Inter_Tight',sans-serif] text-[22px] lg:text-[28px] font-semibold mb-[16px] text-center group-hover:text-[#ffa62a] transition-colors duration-300">
                 {o.title}
               </h3>
               <p className="font-['Inter_Tight',sans-serif] text-[#989898] text-[16px] leading-relaxed flex-grow text-center">
@@ -107,17 +92,7 @@ export default function CaseStudiesPage() {
             </TiltCard>
           ))}
         </div>
-      </div>
-
-      {/* CTA section */}
-      <div className="relative w-[1440px] h-auto shrink-0">
-        <CTASection title="Ready to build your success story?" ctaText="Talk with us" />
-      </div>
-
-      {/* Footer section */}
-      <div className="relative w-[1440px] h-[640px] shrink-0">
-        <FooterSection />
-      </div>
-    </div>
+      </Container>
+    </PageShell>
   );
 }

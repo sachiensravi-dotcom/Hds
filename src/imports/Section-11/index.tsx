@@ -20,10 +20,10 @@ function FluentFlowSparkle16Regular() {
 function Item() {
   return (
     <div className="relative shrink-0 w-full" data-name="item">
-      <div className="content-stretch flex gap-[120px] items-center overflow-clip py-[24px] relative rounded-[inherit] size-full group cursor-pointer">
+      <div className="flex flex-col gap-4 py-6 relative group lg:flex-row lg:items-center lg:gap-[120px]">
         <FluentFlowSparkle16Regular />
-        <p className="[word-break:break-word] flex-[1_0_0] font-['Inter_Tight:Medium',sans-serif] leading-[normal] min-w-px not-italic relative text-[32px] text-white">{`Structure & Flow`}</p>
-        <p className="[word-break:break-word] font-['Inter_Tight:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#989898] text-[16px] w-[640px]">A well-structured website is easy to navigate and guides users to the information they need effortlessly. We carefully plan the site’s architecture, ensuring that the flow from one page to another is intuitive, keeping users engaged from start to finish.</p>
+        <p className="[word-break:break-word] flex-[1_0_0] font-['Inter_Tight:Medium',sans-serif] leading-[normal] min-w-px not-italic relative text-[24px] lg:text-[32px] text-white">{`Structure & Flow`}</p>
+        <p className="[word-break:break-word] font-['Inter_Tight:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#989898] text-[16px] w-full lg:w-[640px]">A well-structured website is easy to navigate and guides users to the information they need effortlessly. We carefully plan the site’s architecture, ensuring that the flow from one page to another is intuitive, keeping users engaged from start to finish.</p>
       </div>
       <div aria-hidden className="absolute border-[#3b3b3b] border-b border-solid inset-0 pointer-events-none" />
     </div>
@@ -47,10 +47,10 @@ function SolarEyeScanOutline() {
 function Item1() {
   return (
     <div className="relative shrink-0 w-full" data-name="item">
-      <div className="content-stretch flex gap-[120px] items-center overflow-clip py-[24px] relative rounded-[inherit] size-full group cursor-pointer">
+      <div className="flex flex-col gap-4 py-6 relative group lg:flex-row lg:items-center lg:gap-[120px]">
         <SolarEyeScanOutline />
-        <p className="[word-break:break-word] flex-[1_0_0] font-['Inter_Tight:Medium',sans-serif] leading-[normal] min-w-px not-italic relative text-[32px] text-white">Visual Language</p>
-        <p className="[word-break:break-word] font-['Inter_Tight:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#989898] text-[16px] w-[640px]">Every business has its own unique personality, and we make sure your website speaks that language. We choose colors, typography, and imagery that reflect your brand, creating a cohesive look and feel that connects with your audience emotionally.</p>
+        <p className="[word-break:break-word] flex-[1_0_0] font-['Inter_Tight:Medium',sans-serif] leading-[normal] min-w-px not-italic relative text-[24px] lg:text-[32px] text-white">Visual Language</p>
+        <p className="[word-break:break-word] font-['Inter_Tight:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#989898] text-[16px] w-full lg:w-[640px]">Every business has its own unique personality, and we make sure your website speaks that language. We choose colors, typography, and imagery that reflect your brand, creating a cohesive look and feel that connects with your audience emotionally.</p>
       </div>
       <div aria-hidden className="absolute border-[#3b3b3b] border-b border-solid inset-0 pointer-events-none" />
     </div>
@@ -84,10 +84,10 @@ function IconoirDesignPencil() {
 function Item2() {
   return (
     <div className="relative shrink-0 w-full" data-name="item">
-      <div className="content-stretch flex gap-[120px] items-center overflow-clip py-[24px] relative rounded-[inherit] size-full group cursor-pointer">
+      <div className="flex flex-col gap-4 py-6 relative group lg:flex-row lg:items-center lg:gap-[120px]">
         <IconoirDesignPencil />
-        <p className="[word-break:break-word] flex-[1_0_0] font-['Inter_Tight:Medium',sans-serif] leading-[normal] min-w-px not-italic relative text-[32px] text-white">Visual Design</p>
-        <p className="[word-break:break-word] font-['Inter_Tight:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#989898] text-[16px] w-[640px]">Design is about more than just looking good - it’s about creating an experience. Our design team focuses on clean, aesthetically pleasing layouts that are both eye-catching and functional, ensuring your website is not only beautiful but also easy to use.</p>
+        <p className="[word-break:break-word] flex-[1_0_0] font-['Inter_Tight:Medium',sans-serif] leading-[normal] min-w-px not-italic relative text-[24px] lg:text-[32px] text-white">Visual Design</p>
+        <p className="[word-break:break-word] font-['Inter_Tight:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#989898] text-[16px] w-full lg:w-[640px]">Design is about more than just looking good - it’s about creating an experience. Our design team focuses on clean, aesthetically pleasing layouts that are both eye-catching and functional, ensuring your website is not only beautiful but also easy to use.</p>
       </div>
       <div aria-hidden className="absolute border-[#3b3b3b] border-b border-solid inset-0 pointer-events-none" />
     </div>
@@ -109,10 +109,10 @@ function GgMenuMotion() {
 function Item3() {
   return (
     <div className="relative shrink-0 w-full" data-name="item">
-      <div className="content-stretch flex gap-[120px] items-center overflow-clip py-[24px] relative rounded-[inherit] size-full group cursor-pointer">
+      <div className="flex flex-col gap-4 py-6 relative group lg:flex-row lg:items-center lg:gap-[120px]">
         <GgMenuMotion />
-        <p className="[word-break:break-word] flex-[1_0_0] font-['Inter_Tight:Medium',sans-serif] leading-[normal] min-w-px not-italic relative text-[32px] text-white">{`Interaction & Motion`}</p>
-        <p className="[word-break:break-word] font-['Inter_Tight:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#989898] text-[16px] w-[640px]">Great websites don’t just sit there - they come alive. We incorporate subtle animations, transitions, and interactions that make your website feel dynamic, helping to guide visitors and create a memorable experience that encourages action.</p>
+        <p className="[word-break:break-word] flex-[1_0_0] font-['Inter_Tight:Medium',sans-serif] leading-[normal] min-w-px not-italic relative text-[24px] lg:text-[32px] text-white">{`Interaction & Motion`}</p>
+        <p className="[word-break:break-word] font-['Inter_Tight:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#989898] text-[16px] w-full lg:w-[640px]">Great websites don’t just sit there - they come alive. We incorporate subtle animations, transitions, and interactions that make your website feel dynamic, helping to guide visitors and create a memorable experience that encourages action.</p>
       </div>
       <div aria-hidden className="absolute border-[#3b3b3b] border-b border-solid inset-0 pointer-events-none" />
     </div>
@@ -121,7 +121,7 @@ function Item3() {
 
 function List() {
   return (
-    <div className="absolute content-stretch flex flex-col items-start left-[40px] top-[127px] w-[1360px]" data-name="list">
+    <div className="mt-8 flex flex-col lg:mt-12" data-name="list">
       <Item />
       <Item1 />
       <Item2 />
@@ -132,10 +132,12 @@ function List() {
 
 export default function Section() {
   return (
-    <div className="bg-[#141414] relative size-full" data-name="Section">
-      <p className="[word-break:break-word] absolute font-geist-mono leading-[normal] left-[40px] text-[#989898] text-[16px] top-0 uppercase whitespace-nowrap tracking-widest">Our formula</p>
-      <p className="[word-break:break-word] absolute font-['Inter_Tight:Regular',sans-serif] leading-[normal] left-[40px] not-italic text-[48px] text-white top-[37px] whitespace-nowrap">Behind each site we build</p>
-      <List />
-    </div>
+    <section className="bg-[#141414] py-16 lg:py-20" data-name="Section">
+      <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-10">
+        <p className="font-geist-mono text-[13px] lg:text-[16px] uppercase tracking-widest text-[#989898]">Our formula</p>
+        <p className="mt-3 font-['Inter_Tight',sans-serif] text-[32px] leading-tight text-white sm:text-[40px] lg:text-[48px]">Behind each site we build</p>
+        <List />
+      </div>
+    </section>
   );
 }

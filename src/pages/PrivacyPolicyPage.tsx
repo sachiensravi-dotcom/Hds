@@ -1,19 +1,11 @@
-import { useEffect } from "react";
-import HeroSection from "../imports/HeroSection-1/index";
-import FooterSection from "../imports/Section-17/index";
+import PageShell from "../components/site/PageShell";
 
 export default function PrivacyPolicyPage() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   return (
-    <div className="bg-[#141414] min-w-[1440px] overflow-x-hidden font-['Inter_Tight',sans-serif] text-white">
-      <div className="relative w-full h-[120px] overflow-hidden">
-        <HeroSection />
-      </div>
+    <PageShell cta={false}>
 
-      <div className="max-w-[900px] mx-auto px-6 py-20">
+      <div className="mx-auto max-w-[900px] px-5 py-14 sm:px-8 lg:py-20">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4 bg-gradient-to-r from-white via-neutral-300 to-[#FFA62A] bg-clip-text text-transparent">
           Privacy Policy
         </h1>
@@ -22,7 +14,7 @@ export default function PrivacyPolicyPage() {
         </p>
 
         <div className="space-y-8 text-neutral-300 leading-relaxed text-[16px]">
-          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-8 rounded-2xl">
+          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-5 sm:p-8 rounded-2xl">
             <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
               <span className="w-1.5 h-6 bg-[#FFA62A] rounded-full inline-block"></span>
               1. Overview & Scope
@@ -32,7 +24,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-8 rounded-2xl">
+          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-5 sm:p-8 rounded-2xl">
             <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
               <span className="w-1.5 h-6 bg-[#FFA62A] rounded-full inline-block"></span>
               2. Mobile & SMS Privacy Disclosure (A2P 10DLC Compliant)
@@ -48,7 +40,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-8 rounded-2xl">
+          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-5 sm:p-8 rounded-2xl">
             <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
               <span className="w-1.5 h-6 bg-[#FFA62A] rounded-full inline-block"></span>
               3. Information We Collect
@@ -61,7 +53,7 @@ export default function PrivacyPolicyPage() {
             </ul>
           </section>
 
-          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-8 rounded-2xl">
+          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-5 sm:p-8 rounded-2xl">
             <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
               <span className="w-1.5 h-6 bg-[#FFA62A] rounded-full inline-block"></span>
               4. SMS Consent & Opt-In
@@ -74,7 +66,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </section>
 
-          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-8 rounded-2xl">
+          <section className="bg-[#1a1a1a]/60 backdrop-blur-md border border-[#3B3B3B] p-5 sm:p-8 rounded-2xl">
             <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
               <span className="w-1.5 h-6 bg-[#FFA62A] rounded-full inline-block"></span>
               5. Opt-Out & Support
@@ -85,10 +77,6 @@ export default function PrivacyPolicyPage() {
           </section>
         </div>
       </div>
-
-      <div className="relative w-full h-[640px]">
-        <FooterSection />
-      </div>
-    </div>
+    </PageShell>
   );
 }

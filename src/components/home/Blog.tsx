@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
-import { Container, Eyebrow, SectionTitle } from "./ui";
+import { Container, Eyebrow, SectionTitle } from "../site/ui";
 
 const POSTS = [
   {

@@ -1,4 +1,4 @@
-import { Container, Eyebrow } from "./ui";
+import { Container, Eyebrow } from "../site/ui";
 
 const CLIENTS = [
   { name: "Whitewright Chamber of Commerce", href: "https://www.whitewright.org/", src: "/logo_whitewright.png", cls: "h-[64px] lg:h-[96px]" },

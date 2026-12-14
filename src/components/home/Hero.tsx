@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import imgKevin from "../../imports/Section-14/fe3273560c41cea13faaa5f45d423a2c6b6dd56c.png";
-import { Container, Eyebrow, PrimaryButton } from "./ui";
+import { Container, Eyebrow, PrimaryButton } from "../site/ui";
 
 const FEATURES = [
   {

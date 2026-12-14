@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import HeroSection from "../imports/HeroSection-1/index";
-import CTASection from "../imports/Section-13/index";
-import FooterSection from "../imports/Section-17/index";
+import PageShell from "../components/site/PageShell";
+import { Container } from "../components/site/ui";
 import { blogsDetails, blogsList } from "../data/blogsData";
 
 export default function BlogPostPage() {
@@ -18,9 +17,9 @@ export default function BlogPostPage() {
 
   if (!post) {
     return (
-      <div className="bg-[#141414] w-full min-h-screen flex flex-col items-center justify-center text-white">
-        <div className="text-center py-[100px]">
-          <h1 className="text-[36px] font-semibold mb-4">Blog Post Not Found</h1>
+      <PageShell cta={false}>
+        <div className="text-center px-5 py-[100px]">
+          <h1 className="text-[28px] lg:text-[36px] font-semibold mb-4">Blog Post Not Found</h1>
           <button 
             onClick={() => navigate("/blogs")}
             className="px-[24px] py-[12px] bg-[#ffa62a] text-[#141414] font-semibold rounded-[4px] cursor-pointer hover:bg-[#ffe62a] transition-all"
@@ -28,7 +27,7 @@ export default function BlogPostPage() {
             Back to Blogs
           </button>
         </div>
-      </div>
+      </PageShell>
     );
   }
 
@@ -60,28 +59,20 @@ export default function BlogPostPage() {
   };
 
   return (
-    <div className="bg-[#141414] w-full min-w-[1440px] flex flex-col items-center overflow-x-hidden text-white">
-      {/* Mini Hero Header */}
-      <div className="relative w-[1440px] h-[300px] shrink-0 overflow-hidden">
-        <HeroSection 
-          subtitle="Our Insights"
-          title="Latest in growth, automations, & custom web"
-          isMini={true}
-        />
-      </div>
+    <PageShell cta={{ title: "Ready to build your growth engine?", highlightWord: "growth engine" }}>
 
       {/* Blog Article Post Container */}
-      <div className="relative w-[1440px] py-[80px] px-[40px] flex flex-col items-center bg-[#141414] shrink-0">
-        <div className="w-full max-w-[850px] flex flex-col items-center text-center mb-[48px]">
+      <Container className="flex flex-col items-center py-12 lg:py-20">
+        <div className="w-full max-w-[850px] flex flex-col items-center text-center mb-8 lg:mb-12">
           {summary && (
-            <span className="font-geist-mono text-[#ffa62a] text-[14px] uppercase tracking-widest mb-[16px] border border-[#ffa62a]/30 px-[12px] py-[4px] rounded-[4px]">
+            <span className="font-geist-mono text-[#ffa62a] text-[12px] sm:text-[14px] uppercase tracking-widest mb-[16px] border border-[#ffa62a]/30 px-[12px] py-[4px] rounded-[4px]">
               {summary.category}
             </span>
           )}
-          <h1 className="font-['Inter_Tight',sans-serif] text-[48px] leading-tight font-normal text-white mb-[24px]">
+          <h1 className="font-['Inter_Tight',sans-serif] text-[34px] sm:text-[44px] lg:text-[48px] leading-tight font-normal text-white mb-[24px]">
             {decodeHtml(post.title)}
           </h1>
-          <div className="flex items-center gap-[12px] text-[#989898] font-['Inter_Tight',sans-serif] text-[16px]">
+          <div className="flex flex-wrap items-center justify-center gap-x-[12px] gap-y-1 text-[#989898] font-['Inter_Tight',sans-serif] text-[16px]">
             <span>{post.date}</span>
             <span className="text-[#3b3b3b]">•</span>
             <span>By {post.author}</span>
@@ -89,7 +80,7 @@ export default function BlogPostPage() {
         </div>
 
         {summary && (
-          <div className="w-full max-w-[950px] h-[500px] border border-[#2d2d2d] rounded-[8px] overflow-hidden mb-[64px] bg-black">
+          <div className="w-full max-w-[950px] aspect-[16/9] lg:aspect-auto lg:h-[500px] border border-[#2d2d2d] rounded-[8px] overflow-hidden mb-10 lg:mb-16 bg-black">
             <img 
               src={summary.image} 
               alt={decodeHtml(post.title)} 
@@ -104,17 +95,7 @@ export default function BlogPostPage() {
           className="w-full max-w-[800px] blog-content-rich-text prose prose-invert font-['Inter_Tight',sans-serif]"
           dangerouslySetInnerHTML={{ __html: post.bodyHtml }}
         />
-      </div>
-
-      {/* CTA section */}
-      <div className="relative w-[1440px] h-auto shrink-0">
-        <CTASection title="Ready to build your growth engine?" ctaText="Talk with us" />
-      </div>
-
-      {/* Footer section */}
-      <div className="relative w-[1440px] h-[640px] shrink-0">
-        <FooterSection />
-      </div>
-    </div>
+      </Container>
+    </PageShell>
   );
 }

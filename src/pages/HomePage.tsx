@@ -1,14 +1,14 @@
 import { useEffect } from "react";
-import SiteNav from "../components/home/SiteNav";
+import SiteNav from "../components/site/SiteNav";
 import Hero from "../components/home/Hero";
 import Pillars from "../components/home/Pillars";
 import Clients from "../components/home/Clients";
 import Services from "../components/home/Services";
-import Testimonials from "../components/home/Testimonials";
+import Testimonials from "../components/site/Testimonials";
 import Blog from "../components/home/Blog";
 import Founder from "../components/home/Founder";
-import Cta from "../components/home/Cta";
-import Footer from "../components/home/Footer";
+import Cta from "../components/site/Cta";
+import Footer from "../components/site/Footer";
 
 /** Fully responsive homepage. Root renders it without the 1440px zoom wrapper. */
 export default function HomePage() {

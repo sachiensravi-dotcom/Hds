@@ -1,8 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
-import HeroSection from "../imports/HeroSection-1/index";
-import CTASection from "../imports/Section-13/index";
-import FooterSection from "../imports/Section-17/index";
+import PageShell, { PageHeader } from "../components/site/PageShell";
+import { Container } from "../components/site/ui";
 import TiltCard from "../imports/TiltCard";
 import { blogsList } from "../data/blogsData";
 
@@ -12,30 +11,20 @@ export default function BlogsPage() {
   const navigate = useNavigate();
   const [selectedCat, setSelectedCat] = useState("All");
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   const filteredBlogs = selectedCat === "All"
     ? blogsList
     : blogsList.filter(blog => blog.category === selectedCat);
 
   return (
-    <div className="bg-[#141414] w-full min-w-[1440px] flex flex-col items-center overflow-x-hidden text-white">
-      {/* Mini Hero Section */}
-      <div className="relative w-[1440px] h-[300px] shrink-0 overflow-hidden">
-        <HeroSection 
-          subtitle="Our Insights"
-          title="Latest in growth, automations, & custom web"
-          isMini={true}
-        />
-      </div>
+    <PageShell cta={{ title: "Ready to build your growth engine?", highlightWord: "growth engine" }}>
+      <PageHeader eyebrow="Our insights" title="Latest in growth, automations, & custom web" />
 
       {/* Blogs Main Section */}
-      <div className="relative w-[1440px] py-[80px] px-[40px] flex flex-col items-start bg-[#141414] shrink-0">
+      <Container className="flex flex-col items-start pb-16 lg:pb-20">
         
         {/* Category Filters */}
-        <div className="flex gap-[12px] mb-[48px] flex-wrap w-full justify-start items-center select-none">
+        <div className="flex gap-[12px] mb-8 lg:mb-12 flex-wrap w-full justify-start items-center select-none">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -52,7 +41,7 @@ export default function BlogsPage() {
         </div>
 
         {/* Blog Post Cards Grid */}
-        <div className="grid grid-cols-3 gap-[40px] w-full items-stretch">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10 w-full items-stretch">
           {filteredBlogs.map((blog, idx) => {
             // Extract the slug from the url e.g. "https://www.gohds.co/blog-posts/technical-seo" -> "technical-seo"
             const slug = blog.url.split("/").pop();
@@ -109,17 +98,7 @@ export default function BlogsPage() {
             </p>
           </div>
         )}
-      </div>
-
-      {/* CTA section */}
-      <div className="relative w-[1440px] h-auto shrink-0">
-        <CTASection title="Ready to build your growth engine?" ctaText="Talk with us" />
-      </div>
-
-      {/* Footer section */}
-      <div className="relative w-[1440px] h-[640px] shrink-0">
-        <FooterSection />
-      </div>
-    </div>
+      </Container>
+    </PageShell>
   );
 }

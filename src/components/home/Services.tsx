@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { ArrowUpRight } from "lucide-react";
 import imgLanding from "../../imports/Section-3/7b3b1f695a64167cbdeb76511e04e62c2b378710.png";
-import { Container, Eyebrow, SectionTitle } from "./ui";
+import { Container, Eyebrow, SectionTitle } from "../site/ui";
 
 const CARDS = [
   {

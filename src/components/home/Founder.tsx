@@ -1,5 +1,5 @@
 import imgFounder from "../../imports/Section-6/founder_portrait.jpg";
-import { Container, Eyebrow, SectionTitle } from "./ui";
+import { Container, Eyebrow, SectionTitle } from "../site/ui";
 
 export default function Founder() {
   return (

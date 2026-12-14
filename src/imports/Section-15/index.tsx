@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useNavigate } from "react-router";
 import svgPaths from "./svg-7qtkueje2v";
 
 interface FaqItem {
@@ -55,61 +54,53 @@ function LucidePlus({ isOpen }: { isOpen: boolean }) {
 }
 
 export default function Section() {
-  const navigate = useNavigate();
-  const [openIdx, setOpenIdx] = useState<number | null>(0); // Default first one open
+  const [openIdx, setOpenIdx] = useState<number | null>(0); // First answer open by default
 
   return (
-    <div className="bg-[#141414] relative size-full" data-name="Section">
-      {/* FAQ Taglines */}
-      <p className="[word-break:break-word] absolute font-geist-mono leading-[normal] left-[calc(4.17%-20px)] text-[#989898] text-[16px] top-[100px] uppercase whitespace-nowrap tracking-widest">FAQs</p>
-      <p className="[word-break:break-word] absolute font-['Inter_Tight',sans-serif] leading-[normal] left-[calc(20.83%-260px)] not-italic text-[40px] text-white top-[137px] whitespace-nowrap">Frequently asked questions</p>
+    <section className="border-t border-[#222] bg-[#141414] py-16 lg:py-24" data-name="Section">
+      <div className="mx-auto grid w-full max-w-[1360px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_720px] lg:gap-16 lg:px-10">
+        <div>
+          <p className="font-geist-mono text-[13px] uppercase tracking-widest text-[#989898] lg:text-[16px]">FAQs</p>
+          <h2 className="mt-3 font-['Inter_Tight',sans-serif] text-[30px] leading-tight text-white lg:text-[40px]">
+            Frequently asked questions
+          </h2>
+          <p className="mt-4 text-[16px] leading-[1.5] text-[#989898]">Can't find your answer? Book a quick call and ask us directly.</p>
+          <a
+            href="#book"
+            className="mt-6 inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-[17px] font-semibold text-[#141414] transition-colors hover:bg-[#ffa62a]"
+          >
+            Book a meeting
+          </a>
+        </div>
 
-      {/* Accordion FAQ List */}
-      <div className="absolute content-stretch flex flex-col items-start left-[calc(41.67%+80px)] top-[100px] w-[720px] select-none" data-name="faq list">
-        {faqs.map((item, idx) => {
-          const isOpen = openIdx === idx;
-          return (
-            <div 
-              key={idx} 
-              className="relative shrink-0 w-full cursor-pointer border-b border-[#3b3b3b] py-[24px]" 
-              onClick={() => setOpenIdx(isOpen ? null : idx)}
-              data-name="item"
-            >
-              {/* Question Header */}
-              <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full" data-name="faq question">
-                <p className={`[word-break:break-word] flex-[1_0_0] font-['Inter_Tight',sans-serif] font-medium leading-[normal] text-[16px] transition-colors duration-300 ${isOpen ? "text-[#ffa62a]" : "text-white"}`}>
-                  {item.question}
-                </p>
-                <LucidePlus isOpen={isOpen} />
-              </div>
-
-              {/* Answer Content - Smooth Accordion Height Toggle */}
-              <div 
-                className={`grid transition-all duration-300 ease-in-out ${
-                  isOpen ? "grid-rows-[1fr] opacity-100 mt-[16px]" : "grid-rows-[0fr] opacity-0 mt-0 pointer-events-none"
-                }`}
-              >
-                <div className="overflow-hidden">
-                  <p className="[word-break:break-word] font-['Inter_Tight',sans-serif] leading-[1.4] not-italic text-[#989898] text-[16px] w-full">
-                    {item.answer}
-                  </p>
+        <div className="flex flex-col" data-name="faq list">
+          {faqs.map((item, idx) => {
+            const isOpen = openIdx === idx;
+            return (
+              <div key={idx} className="border-b border-[#3b3b3b]">
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpenIdx(isOpen ? null : idx)}
+                  className="flex w-full items-center gap-4 py-5 text-left lg:py-6"
+                >
+                  <span
+                    className={`flex-1 font-['Inter_Tight',sans-serif] text-[16px] font-medium transition-colors ${isOpen ? "text-[#ffa62a]" : "text-white"}`}
+                  >
+                    {item.question}
+                  </span>
+                  <LucidePlus isOpen={isOpen} />
+                </button>
+                <div className={`grid transition-all duration-300 ${isOpen ? "grid-rows-[1fr] pb-5 opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                  <div className="overflow-hidden">
+                    <p className="font-['Inter_Tight',sans-serif] text-[16px] leading-[1.5] text-[#989898]">{item.answer}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
-
-      <p className="[word-break:break-word] absolute font-['Inter_Tight',sans-serif] leading-[1.4] left-[40px] not-italic text-[#989898] text-[16px] top-[209px] w-[478px]">Can not find your answer? Send us a message.</p>
-
-      {/* Action CTA Button */}
-      <div 
-        onClick={() => navigate("/contact")}
-        className="absolute bg-white content-stretch flex items-center justify-center left-[40px] px-[24px] py-[14px] rounded-[120px] top-[263px] cursor-pointer transition-all duration-300 hover:bg-[#ffa62a] hover:scale-[1.03] active:scale-[0.98]" 
-        data-name="btn"
-      >
-        <p className="[word-break:break-word] font-['Inter_Tight',sans-serif] font-semibold leading-[normal] not-italic text-[#141414] text-[18px] text-right whitespace-nowrap select-none">Chat with us</p>
-      </div>
-    </div>
+    </section>
   );
 }

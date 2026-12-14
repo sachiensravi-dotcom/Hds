@@ -8,7 +8,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
   if (showAll) {
     return (
       <div 
-        className="bg-[#141414] relative w-full py-[100px] px-[40px] border-t border-[#222222] website-package-section flex flex-col items-center justify-center" 
+        className="bg-[#141414] relative w-full py-16 lg:py-[100px] px-5 sm:px-8 lg:px-10 border-t border-[#222222] website-package-section flex flex-col items-center justify-center" 
         data-name="Section"
         data-no-global-click="true"
       >
@@ -100,23 +100,23 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
         <div className="absolute right-[100px] top-[100px] w-[600px] h-[300px] bg-halo-gold pointer-events-none opacity-[0.08] mix-blend-screen" />
         <div className="absolute left-[100px] bottom-[100px] w-[600px] h-[300px] bg-halo-yellow pointer-events-none opacity-[0.08] mix-blend-screen" />
         
-        <div className="mb-[64px] relative z-10 flex flex-col md:flex-row md:items-end md:justify-between w-full max-w-[1360px]">
+        <div className="mb-10 lg:mb-[64px] relative z-10 flex flex-col md:flex-row md:items-end md:justify-between w-full max-w-[1360px]">
           <div>
-            <p className="font-geist-mono text-[16px] text-[#989898] uppercase tracking-widest mb-[16px] font-semibold">
+            <p className="font-geist-mono text-[13px] lg:text-[16px] text-[#989898] uppercase tracking-widest mb-[16px] font-semibold">
               WHAT WE DO
             </p>
-            <h2 className="font-['Inter_Tight',sans-serif] text-[48px] leading-tight font-normal text-white max-w-[700px]">
+            <h2 className="font-['Inter_Tight',sans-serif] text-[32px] sm:text-[40px] lg:text-[48px] leading-tight font-normal text-white max-w-[700px]">
               Full-Suite Growth Services & Automations
             </h2>
           </div>
         </div>
 
         {/* 3x3 Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[28px] relative z-10 w-full max-w-[1360px] mx-auto items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-[28px] relative z-10 w-full max-w-[1360px] mx-auto items-stretch">
           {/* Card 1: Custom Website Design */}
           <TiltCard 
             onClick={() => navigate("/services/website")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -141,7 +141,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
           {/* Card 2: Landing Pages */}
           <TiltCard 
             onClick={() => navigate("/services/landing-pages")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -167,7 +167,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
           {/* Card 3: SEO & AEO */}
           <TiltCard 
             onClick={() => navigate("/services/seo")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -192,7 +192,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
           {/* Card 4: Social Media Marketing */}
           <TiltCard 
             onClick={() => navigate("/services/smm")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -217,7 +217,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
           {/* Card 5: CRM Automation */}
           <TiltCard 
             onClick={() => navigate("/services/crm-automation")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -242,7 +242,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
           {/* Card 6: Voice AI */}
           <TiltCard 
             onClick={() => navigate("/services/voice-ai")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -267,7 +267,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
           {/* Card 7: Email Nurturing */}
           <TiltCard 
             onClick={() => navigate("/services/email-nurturing")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -292,7 +292,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
           {/* Card 8: Reputation Management */}
           <TiltCard 
             onClick={() => navigate("/services/reputation-management")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -317,7 +317,7 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
           {/* Card 9: Database Reactivation */}
           <TiltCard 
             onClick={() => navigate("/services/database-reactivation")}
-            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden min-h-[280px] glow-card-gold"
+            className="relative bg-[rgba(255,255,255,0.015)] border border-[#2d2d2d] rounded-[8px] p-6 lg:p-[32px] flex flex-col justify-between group hover:border-[#ffa62a] transition-all duration-300 cursor-pointer overflow-hidden lg:min-h-[280px] glow-card-gold"
           >
             <div>
               <div className="flex justify-between items-start mb-[20px] w-full">
@@ -353,9 +353,9 @@ export default function Section({ showAll = false }: { showAll?: boolean }) {
       <div className="absolute right-[100px] top-[100px] w-[600px] h-[300px] bg-halo-gold pointer-events-none opacity-[0.08] mix-blend-screen" />
       <div className="absolute left-[100px] bottom-[100px] w-[600px] h-[300px] bg-halo-yellow pointer-events-none opacity-[0.08] mix-blend-screen" />
       
-      <div className="mb-[64px] relative z-10 flex flex-col md:flex-row md:items-end md:justify-between w-full max-w-[1360px]">
+      <div className="mb-10 lg:mb-[64px] relative z-10 flex flex-col md:flex-row md:items-end md:justify-between w-full max-w-[1360px]">
         <div>
-          <p className="font-geist-mono text-[16px] text-[#989898] uppercase tracking-widest mb-[16px] font-semibold">
+          <p className="font-geist-mono text-[13px] lg:text-[16px] text-[#989898] uppercase tracking-widest mb-[16px] font-semibold">
             WHAT WE DO
           </p>
           <h2 className="font-['Inter_Tight',sans-serif] text-[48px] leading-tight font-normal text-white max-w-[700px]">

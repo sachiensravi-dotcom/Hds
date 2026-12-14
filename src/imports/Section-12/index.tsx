@@ -168,7 +168,7 @@ function HighLevelLogo() {
 
 function LogoList() {
   return (
-    <div className="absolute content-stretch flex gap-[96px] items-center right-[40px] top-[59px]" data-name="logo list">
+    <div className="flex flex-wrap items-center gap-x-12 gap-y-8 lg:gap-x-[96px]" data-name="logo list">
       <FigmaLogo />
       <WebflowLogo />
       <HighLevelLogo />
@@ -179,10 +179,14 @@ function LogoList() {
 
 export default function Section() {
   return (
-    <div className="bg-[#141414] relative size-full" data-name="Section">
-      <p className="[word-break:break-word] absolute font-geist-mono leading-[normal] left-[calc(4.17%-20px)] text-[#989898] text-[16px] top-0 uppercase whitespace-nowrap tracking-widest">Tech stack</p>
-      <p className="[word-break:break-word] absolute font-['Inter_Tight:Regular',sans-serif] leading-[normal] left-[calc(16.67%-200px)] not-italic text-[48px] text-white top-[37px] w-[420px]">All needed for the perfect website</p>
-      <LogoList />
-    </div>
+    <section className="bg-[#141414] py-16 lg:py-20" data-name="Section">
+      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-10 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+        <div>
+          <p className="font-geist-mono text-[13px] lg:text-[16px] uppercase tracking-widest text-[#989898]">Tech stack</p>
+          <p className="mt-3 max-w-[420px] font-['Inter_Tight',sans-serif] text-[32px] leading-tight text-white lg:text-[48px]">All needed for the perfect website</p>
+        </div>
+        <LogoList />
+      </div>
+    </section>
   );
 }

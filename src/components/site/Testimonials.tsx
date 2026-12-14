@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { ArrowRight } from "lucide-react";
 import imgKevin from "../../imports/Section-14/fe3273560c41cea13faaa5f45d423a2c6b6dd56c.png";
 import { Container, Eyebrow } from "./ui";
 
@@ -10,6 +12,7 @@ const TESTIMONIALS = [
     role: "Owner, Country Charm Coffee",
     label: "Country Charm Coffee",
     image: imgKevin,
+    link: "/case-studies/ccc",
   },
   {
     quote:
@@ -18,10 +21,11 @@ const TESTIMONIALS = [
     role: "Owner, 4th Main Barber & Co.",
     label: "4th Main Barber & Co.",
     image: "/barber_owner_portrait.jpg",
+    link: "/case-studies/jay-barber-studio",
   },
 ];
 
-export default function Testimonials() {
+export default function Testimonials({ withLinks = false }: { withLinks?: boolean }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -63,6 +67,15 @@ export default function Testimonials() {
                 <figcaption className="mt-6">
                   <p className="text-[17px] font-semibold text-white">{t.author}</p>
                   <p className="mt-1 text-[13px] uppercase tracking-wide text-[#989898]">{t.role}</p>
+                  {withLinks && (
+                    <Link
+                      to={t.link}
+                      tabIndex={i === active ? 0 : -1}
+                      className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#ffa62a] hover:text-white"
+                    >
+                      Read case study <ArrowRight className="size-4" />
+                    </Link>
+                  )}
                 </figcaption>
               </figure>
             ))}
