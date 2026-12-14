@@ -1,9 +1,13 @@
-import { Outlet, useNavigate } from "react-router";
+import { Outlet, useMatches, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
 import { useMobileZoom } from "../hooks/useMobileZoom";
 
+
 export default function Root() {
   const navigate = useNavigate();
+  // Routes with `handle: { responsive: true }` have a real responsive layout. They render at
+  // full width instead of inside the fixed 1440px canvas that is zoomed down on small screens.
+  const isResponsive = useMatches().some((m) => (m.handle as { responsive?: boolean } | undefined)?.responsive);
   const zoom = useMobileZoom();
   const [percent, setPercent] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -40,6 +44,8 @@ export default function Root() {
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+      // Real links and buttons handle their own navigation.
+      if (target.closest("a, button")) return;
       const text = target.textContent?.trim();
 
       if (!text) return;
@@ -77,7 +83,7 @@ export default function Root() {
   }, [navigate]);
 
   return (
-    <div className="w-full flex flex-col items-center overflow-x-hidden min-h-screen bg-[#141414]">
+    <div className="w-full flex flex-col items-center overflow-x-clip min-h-screen bg-[#141414]">
       {/* Premium Preloader Loading Animation Overlay */}
       {loading && (
         <div 
@@ -110,16 +116,22 @@ export default function Root() {
         </div>
       )}
 
-      <div 
-        style={{
-          width: "1440px",
-          zoom: zoom,
-          WebkitTextSizeAdjust: "100%",
-        }}
-        className="flex flex-col items-center origin-top shrink-0"
-      >
-        <Outlet />
-      </div>
+      {isResponsive ? (
+        <div className="w-full">
+          <Outlet />
+        </div>
+      ) : (
+        <div
+          style={{
+            width: "1440px",
+            zoom: zoom,
+            WebkitTextSizeAdjust: "100%",
+          }}
+          className="flex flex-col items-center origin-top shrink-0"
+        >
+          <Outlet />
+        </div>
+      )}
     </div>
   );
 }

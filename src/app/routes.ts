@@ -28,7 +28,7 @@ export const router = createBrowserRouter([
     path: "/",
     Component: Root,
     children: [
-      { index: true, Component: HomePage },
+      { index: true, Component: HomePage, handle: { responsive: true } },
       { path: "works", Component: WorksPage },
       { path: "services", Component: ServicesPage },
       { path: "services/website", Component: WebsiteServicePage },
@@ -48,7 +48,7 @@ export const router = createBrowserRouter([
       { path: "contact", Component: ContactPage },
       { path: "privacy", Component: PrivacyPolicyPage },
       { path: "terms", Component: TermsOfServicePage },
-      { path: "*", Component: HomePage },
+      { path: "*", Component: HomePage, handle: { responsive: true } },
     ],
   },
 ]);
