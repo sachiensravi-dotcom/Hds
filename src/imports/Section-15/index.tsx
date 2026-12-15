@@ -69,7 +69,7 @@ export default function Section() {
             href="#book"
             className="mt-6 inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-[17px] font-semibold text-[#141414] transition-colors hover:bg-[#ffa62a]"
           >
-            Book a meeting
+            Book a consult
           </a>
         </div>
 

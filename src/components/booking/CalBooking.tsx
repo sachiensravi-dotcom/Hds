@@ -61,26 +61,49 @@ function loadCal(): CalFn {
   return cal;
 }
 
-export default function CalBooking() {
+/** Each mount gets its own Cal namespace, so remounting with new settings starts clean. */
+let mountCount = 0;
+
+type CalLayout = "week_view" | "month_view" | "column_view";
+
+export default function CalBooking({
+  layout = "week_view",
+  hideDetails = false,
+  className = "",
+  theme = "dark",
+  notes,
+}: {
+  layout?: CalLayout;
+  theme?: "dark" | "light";
+  /** Prefills the booking form's "Additional notes" field. */
+  notes?: string;
+  /** Hide Cal.com's own event title/description column (when the page already says it). */
+  hideDetails?: boolean;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!CAL_LINK || !ref.current) return;
     const Cal = loadCal();
-    Cal("init", NAMESPACE, { origin: "https://app.cal.com" });
-    const ns = Cal.ns[NAMESPACE];
+    const namespace = `${NAMESPACE}-${layout}-${theme}-${++mountCount}`;
+    Cal("init", namespace, { origin: "https://app.cal.com" });
+    const ns = Cal.ns[namespace];
     ns("inline", {
       elementOrSelector: ref.current,
       calLink: CAL_LINK,
-      config: { layout: "week_view", theme: "dark" },
+      config: { layout, theme, ...(notes ? { notes } : {}) },
     });
     ns("ui", {
-      theme: "dark",
-      layout: "week_view",
-      hideEventTypeDetails: false,
-      cssVarsPerTheme: { dark: { "cal-brand": "#ffa62a", "cal-bg": "#141414", "cal-bg-emphasis": "#1f1f1f" } },
+      theme,
+      layout,
+      hideEventTypeDetails: hideDetails,
+      cssVarsPerTheme: {
+        dark: { "cal-brand": "#ffa62a", "cal-bg": "#141414", "cal-bg-emphasis": "#1f1f1f" },
+        light: { "cal-brand": "#e08a0b", "cal-brand-text": "#ffffff" },
+      },
     });
-  }, []);
+  }, [layout, hideDetails, theme, notes]);
 
   if (!CAL_LINK) {
     // Shown until the Cal.com link is configured, so the page is never empty.
@@ -108,7 +131,7 @@ export default function CalBooking() {
   return (
     <div
       ref={ref}
-      className="min-h-[620px] w-full overflow-auto rounded-[8px] border border-[#2b2b2b] bg-[#141414]"
+      className={className || "min-h-[620px] w-full overflow-auto rounded-[8px] border border-[#2b2b2b] bg-[#141414]"}
       aria-label="Booking calendar"
     />
   );

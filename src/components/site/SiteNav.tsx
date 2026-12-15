@@ -122,7 +122,7 @@ export default function SiteNav() {
                 {l.label}
               </Link>
             ))}
-            <GlowButton to="/contact">Book a meeting</GlowButton>
+            <GlowButton to="/contact">Book a consult</GlowButton>
           </nav>
 
           {/* Mobile menu toggle */}
@@ -197,7 +197,7 @@ export default function SiteNav() {
               to="/contact"
               className="mt-8 flex items-center justify-center rounded-[8px] bg-[#ffa62a] py-4 text-[17px] font-bold text-[#2a1a04]"
             >
-              Book a meeting
+              Book a consult
             </Link>
             <a
               href="tel:9724397854"

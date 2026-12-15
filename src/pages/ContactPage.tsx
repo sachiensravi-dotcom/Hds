@@ -1,53 +1,34 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import PageShell, { PageHeader } from "../components/site/PageShell";
-import { Container } from "../components/site/ui";
-import CalBooking from "../components/booking/CalBooking";
+import { Mail, Phone } from "lucide-react";
+import PageShell from "../components/site/PageShell";
+import { Container, Eyebrow } from "../components/site/ui";
+import ConsultFlow from "../components/booking/ConsultFlow";
 import FAQSection from "../imports/Section-15/index";
 
-const DETAILS = [
-  { icon: Clock, label: "Meeting hours", value: "Mon – Fri, 11 AM – 5 PM Central" },
-  { icon: Phone, label: "Phone", value: "(972) 439-7854", href: "tel:9724397854" },
-  { icon: Mail, label: "Email", value: "info@gohds.co", href: "mailto:info@gohds.co" },
-  { icon: MapPin, label: "HQ", value: "1924 Desoto Dr, McKinney, TX 75072" },
-];
-
-/** /contact: book a meeting directly on the calendar. */
+/** /contact: Book a consult. Visitors pick their problem, see our recommendation, then book a time. */
 export default function ContactPage() {
   return (
     <PageShell cta={false}>
-      <PageHeader
-        eyebrow="Book a meeting"
-        title="Pick a time that works for you"
-        description="Choose a slot on the calendar below for a free consultation about your website and growth plans. Times update automatically as they're booked."
-      />
+      <section id="book" className="relative scroll-mt-20 overflow-hidden">
+        <div aria-hidden className="bg-halo-gold pointer-events-none absolute left-1/2 top-0 h-[340px] w-[720px] -translate-x-1/2 opacity-40" />
+        <Container className="relative py-10 lg:py-16">
+          <div className="mx-auto mb-8 max-w-[700px] text-center lg:mb-10">
+            <Eyebrow>Book a consult</Eyebrow>
+            <h1 className="mt-3 text-[32px] leading-[1.12] text-white sm:text-[42px] lg:text-[48px]">
+              Tell us what's wrong. <span className="text-gold-gradient font-semibold">We'll show you the fix.</span>
+            </h1>
+          </div>
 
-      <section id="book" className="scroll-mt-20 pb-16 lg:pb-24">
-        <Container className="grid gap-8 lg:grid-cols-[1fr_300px] lg:gap-10">
-          <CalBooking />
+          <ConsultFlow />
 
-          <aside className="flex flex-col gap-3 sm:grid sm:grid-cols-2 lg:flex">
-            {DETAILS.map(({ icon: Icon, label, value, href }) => {
-              const body = (
-                <>
-                  <Icon className="mt-0.5 size-5 shrink-0 text-[#ffa62a]" />
-                  <span>
-                    <span className="block font-geist-mono text-[12px] uppercase tracking-widest text-[#989898]">{label}</span>
-                    <span className="mt-1 block text-[16px] text-white">{value}</span>
-                  </span>
-                </>
-              );
-              const cls = "flex gap-3 rounded-[8px] border border-[#2b2b2b] bg-white/[0.02] p-5";
-              return href ? (
-                <a key={label} href={href} className={`${cls} transition-colors hover:border-[#ffa62a]`}>
-                  {body}
-                </a>
-              ) : (
-                <div key={label} className={cls}>
-                  {body}
-                </div>
-              );
-            })}
-          </aside>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 text-[15px] text-[#cfcfcf] sm:flex-row sm:gap-8">
+            <span className="text-[#989898]">Rather talk now?</span>
+            <a href="tel:9724397854" className="flex items-center gap-2 hover:text-white">
+              <Phone className="size-4 text-[#ffa62a]" /> (972) 439-7854
+            </a>
+            <a href="mailto:info@gohds.co" className="flex items-center gap-2 hover:text-white">
+              <Mail className="size-4 text-[#ffa62a]" /> info@gohds.co
+            </a>
+          </div>
         </Container>
       </section>
 

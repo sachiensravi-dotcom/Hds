@@ -20,7 +20,7 @@ export default function Cta({
   title = "Start building your online presence",
   highlightWord = "presence",
   body = "Tell us about your business and we'll show you what a stronger website could do for it.",
-  ctaText = "Book a meeting",
+  ctaText = "Book a consult",
 }: {
   title?: string;
   highlightWord?: string;

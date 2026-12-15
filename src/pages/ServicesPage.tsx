@@ -12,7 +12,7 @@ export default function ServicesPage() {
         eyebrow="Full-suite growth systems & automations"
         title="Scale your traffic, conversion, & sales pipeline"
         description="We combine custom high-performance web development, search engine rankings (SEO/AEO), paid social campaign optimization (SMM), and GoHighLevel CRM workflow automation into a single customer-acquisition engine."
-        ctaText="Book a meeting"
+        ctaText="Book a consult"
       />
       <BentoGridSection showAll={true} />
       <Differentiation />
