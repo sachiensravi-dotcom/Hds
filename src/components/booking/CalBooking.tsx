@@ -7,7 +7,7 @@ import { CalendarClock, Mail, Phone } from "lucide-react";
  * Meeting hours (11 AM – 5 PM Central, Mon–Fri) are set in Cal.com under Availability; the calendar
  * below reads them live, so changes there show up here automatically.
  */
-export const CAL_LINK: string = import.meta.env.VITE_CAL_LINK ?? "";
+export const CAL_LINK: string = import.meta.env.VITE_CAL_LINK || "gohds/30min";
 
 const NAMESPACE = "hyperion-meeting";
 const EMBED_SRC = "https://app.cal.com/embed/embed.js";
