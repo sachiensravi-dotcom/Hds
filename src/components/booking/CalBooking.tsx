@@ -72,11 +72,14 @@ export default function CalBooking({
   className = "",
   theme = "dark",
   notes,
+  slot,
 }: {
   layout?: CalLayout;
   theme?: "dark" | "light";
   /** Prefills the booking form's "Additional notes" field. */
   notes?: string;
+  /** ISO start time: opens straight to the booking form for that slot. */
+  slot?: string;
   /** Hide Cal.com's own event title/description column (when the page already says it). */
   hideDetails?: boolean;
   className?: string;
@@ -91,7 +94,7 @@ export default function CalBooking({
     const ns = Cal.ns[namespace];
     ns("inline", {
       elementOrSelector: ref.current,
-      calLink: CAL_LINK,
+      calLink: slot ? `${CAL_LINK}?date=${slot.slice(0, 10)}&slot=${encodeURIComponent(new Date(slot).toISOString())}` : CAL_LINK,
       config: { layout, theme, ...(notes ? { notes } : {}) },
     });
     ns("ui", {
@@ -99,11 +102,11 @@ export default function CalBooking({
       layout,
       hideEventTypeDetails: hideDetails,
       cssVarsPerTheme: {
-        dark: { "cal-brand": "#ffa62a", "cal-bg": "#141414", "cal-bg-emphasis": "#1f1f1f" },
+        dark: { "cal-brand": "#ffa62a", "cal-brand-text": "#2a1a04", "cal-bg": "#191919", "cal-bg-muted": "#191919", "cal-bg-emphasis": "#262626", "cal-border-subtle": "#2b2b2b" },
         light: { "cal-brand": "#e08a0b", "cal-brand-text": "#ffffff" },
       },
     });
-  }, [layout, hideDetails, theme, notes]);
+  }, [layout, hideDetails, theme, notes, slot]);
 
   if (!CAL_LINK) {
     // Shown until the Cal.com link is configured, so the page is never empty.

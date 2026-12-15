@@ -19,6 +19,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import CalBooking from "./CalBooking";
+import TimePicker, { fmtTime } from "./TimePicker";
 
 type Problem = {
   id: string;
@@ -105,13 +106,14 @@ const PROBLEMS: Problem[] = [
   },
 ];
 
-type Step = "problem" | "solution" | "time";
+type Step = "problem" | "solution" | "time" | "details";
 
-const STEP_LABELS: Record<Step, string> = { problem: "Your challenge", solution: "Our recommendation", time: "Pick a time" };
+const STEP_LABELS: Record<Step, string> = { problem: "Your challenge", solution: "Our recommendation", time: "Pick a time", details: "Your details" };
 
 export default function ConsultFlow() {
   const [step, setStep] = useState<Step>("problem");
   const [choice, setChoice] = useState<Problem | null>(null);
+  const [slot, setSlot] = useState<string | null>(null);
   const cardRef = useRef<HTMLDivElement>(null);
 
   // On phones the next step can open below the fold: bring the card's top back into view.
@@ -122,31 +124,31 @@ export default function ConsultFlow() {
     }
   }, [step]);
 
-  const back = () => setStep(step === "time" ? "solution" : "problem");
+  const back = () => setStep(step === "details" ? "time" : step === "time" ? "solution" : "problem");
   const notes = choice ? `Challenge: ${choice.problem}\nInterested in: ${choice.solution}` : undefined;
 
   return (
-    <div ref={cardRef} className="mx-auto w-full max-w-[1060px] overflow-hidden rounded-[12px] bg-white text-[#1a1a1a] shadow-[0_1px_8px_rgba(0,0,0,0.25),0_40px_100px_-40px_rgba(255,166,42,0.35)]">
+    <div ref={cardRef} className="mx-auto w-full max-w-[1060px] overflow-hidden rounded-[12px] border border-[#2b2b2b] bg-[#191919] text-white shadow-[0_40px_100px_-40px_rgba(255,166,42,0.35)]">
       <div className="grid md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr]">
         {/* Left: event details, like Calendly's side panel */}
-        <aside className="relative border-b border-[#e7e7e7] p-6 md:border-b-0 md:border-r md:p-8">
+        <aside className="relative border-b border-[#2b2b2b] p-6 md:border-b-0 md:border-r md:p-8">
           {step !== "problem" && (
             <button
               type="button"
               onClick={back}
               aria-label="Back"
-              className="mb-5 flex size-11 items-center justify-center rounded-full border border-[#e2e2e2] text-[#e08a0b] transition-colors hover:bg-[#fff6e8]"
+              className="mb-5 flex size-11 items-center justify-center rounded-full border border-[#3b3b3b] text-[#ffa62a] transition-colors hover:bg-[#ffa62a]/10"
             >
               <ArrowLeft className="size-5" />
             </button>
           )}
           <div className="flex items-center gap-3">
-            <img src="/favicon.png" alt="" className="size-10 rounded-full bg-[#141414] p-1.5" />
-            <p className="text-[15px] font-semibold text-[#6b6b6b]">Hyperion Digital Solutions</p>
+            <img src="/favicon.png" alt="" className="size-10 rounded-full bg-black p-1.5 ring-1 ring-[#3b3b3b]" />
+            <p className="text-[15px] font-semibold text-[#a3a3a3]">Hyperion Digital Solutions</p>
           </div>
           <h2 className="mt-4 text-[26px] font-bold leading-tight lg:text-[28px]">Free Consultation</h2>
 
-          <ul className="mt-5 flex flex-col gap-3 text-[15px] font-medium text-[#6b6b6b]">
+          <ul className="mt-5 flex flex-col gap-3 text-[15px] font-medium text-[#a3a3a3]">
             <li className="flex items-center gap-3">
               <Clock className="size-5 shrink-0" /> 30 min
             </li>
@@ -156,15 +158,23 @@ export default function ConsultFlow() {
           </ul>
 
           {choice && (
-            <div className="mt-6 flex flex-col gap-4 border-t border-[#ededed] pt-6 text-[14px]">
+            <div className="mt-6 flex flex-col gap-4 border-t border-[#2b2b2b] pt-6 text-[14px]">
               <div>
-                <p className="font-semibold uppercase tracking-wide text-[#9a9a9a]">Your challenge</p>
-                <p className="mt-1 text-[#1a1a1a]">{choice.problem}</p>
+                <p className="font-semibold uppercase tracking-wide text-[#7d7d7d]">Your challenge</p>
+                <p className="mt-1 text-white">{choice.problem}</p>
               </div>
-              {step === "time" && (
+              {(step === "time" || step === "details") && (
                 <div>
-                  <p className="font-semibold uppercase tracking-wide text-[#9a9a9a]">We'll talk about</p>
-                  <p className="mt-1 text-[#1a1a1a]">{choice.solution}</p>
+                  <p className="font-semibold uppercase tracking-wide text-[#7d7d7d]">We'll talk about</p>
+                  <p className="mt-1 text-white">{choice.solution}</p>
+                </div>
+              )}
+              {step === "details" && slot && (
+                <div>
+                  <p className="font-semibold uppercase tracking-wide text-[#7d7d7d]">Your time</p>
+                  <p className="mt-1 text-white">
+                    {new Date(slot).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}, {fmtTime(slot)}
+                  </p>
                 </div>
               )}
             </div>
@@ -173,14 +183,14 @@ export default function ConsultFlow() {
           {/* Step progress */}
           <ol className="mt-8 hidden flex-col gap-2 md:flex" aria-label="Progress">
             {(Object.keys(STEP_LABELS) as Step[]).map((s, i) => {
-              const order = ["problem", "solution", "time"];
+              const order = ["problem", "solution", "time", "details"];
               const done = order.indexOf(s) < order.indexOf(step);
               const current = s === step;
               return (
-                <li key={s} className={`flex items-center gap-3 text-[14px] ${current ? "font-semibold text-[#1a1a1a]" : "text-[#9a9a9a]"}`}>
+                <li key={s} className={`flex items-center gap-3 text-[14px] ${current ? "font-semibold text-white" : "text-[#7d7d7d]"}`}>
                   <span
                     className={`flex size-6 items-center justify-center rounded-full text-[12px] ${
-                      done ? "bg-[#e08a0b] text-white" : current ? "border-2 border-[#e08a0b] text-[#e08a0b]" : "border border-[#d6d6d6]"
+                      done ? "bg-[#ffa62a] text-[#2a1a04]" : current ? "border-2 border-[#ffa62a] text-[#ffa62a]" : "border border-[#4a4a4a]"
                     }`}
                   >
                     {done ? <Check className="size-3.5" /> : i + 1}
@@ -197,7 +207,7 @@ export default function ConsultFlow() {
           {step === "problem" && (
             <div>
               <h3 className="text-[20px] font-bold">What's holding your business back?</h3>
-              <p className="mt-1 text-[15px] text-[#6b6b6b]">Pick the one that fits best. It helps us come prepared.</p>
+              <p className="mt-1 text-[15px] text-[#a3a3a3]">Pick the one that fits best. It helps us come prepared.</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {PROBLEMS.map((p) => {
                   const Icon = p.icon;
@@ -212,13 +222,13 @@ export default function ConsultFlow() {
                       }}
                       className={`group flex min-h-[64px] items-center gap-3 rounded-[8px] border px-4 py-3 text-left text-[15px] font-semibold transition-all ${
                         selected
-                          ? "border-[#e08a0b] bg-[#fff6e8]"
-                          : "border-[#d9d9d9] hover:border-[#e08a0b] hover:shadow-[0_0_0_1px_#e08a0b]"
+                          ? "border-[#ffa62a] bg-[#ffa62a]/10"
+                          : "border-[#3b3b3b] hover:border-[#ffa62a] hover:shadow-[0_0_0_1px_#ffa62a]"
                       }`}
                     >
-                      <Icon className="size-5 shrink-0 text-[#e08a0b]" />
+                      <Icon className="size-5 shrink-0 text-[#ffa62a]" />
                       <span className="flex-1">{p.problem}</span>
-                      <ArrowRight className="size-4 shrink-0 text-[#c4c4c4] transition-transform group-hover:translate-x-0.5 group-hover:text-[#e08a0b]" />
+                      <ArrowRight className="size-4 shrink-0 text-[#5a5a5a] transition-transform group-hover:translate-x-0.5 group-hover:text-[#ffa62a]" />
                     </button>
                   );
                 })}
@@ -228,20 +238,20 @@ export default function ConsultFlow() {
 
           {step === "solution" && choice && (
             <div className="flex h-full flex-col">
-              <p className="text-[13px] font-semibold uppercase tracking-wide text-[#e08a0b]">We recommend</p>
+              <p className="text-[13px] font-semibold uppercase tracking-wide text-[#ffa62a]">We recommend</p>
               <h3 className="mt-2 text-[26px] font-bold leading-tight sm:text-[30px]">{choice.solution}</h3>
-              <p className="mt-3 max-w-[520px] text-[16px] leading-[1.6] text-[#4a4a4a]">{choice.pitch}</p>
+              <p className="mt-3 max-w-[520px] text-[16px] leading-[1.6] text-[#cfcfcf]">{choice.pitch}</p>
 
               <ul className="mt-6 flex flex-col gap-3">
                 {choice.includes.map((item) => (
                   <li key={item} className="flex items-center gap-3 text-[15px] font-medium">
-                    <BadgeCheck className="size-5 shrink-0 text-[#e08a0b]" /> {item}
+                    <BadgeCheck className="size-5 shrink-0 text-[#ffa62a]" /> {item}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 rounded-[8px] bg-[#f6f6f6] p-4 text-[14px] leading-[1.5] text-[#4a4a4a]">
-                <Wrench className="mb-2 size-4 text-[#6b6b6b]" />
+              <div className="mt-8 rounded-[8px] bg-white/[0.04] p-4 text-[14px] leading-[1.5] text-[#cfcfcf]">
+                <Wrench className="mb-2 size-4 text-[#a3a3a3]" />
                 On the call we'll look at your business, walk through how this would work for you, and give you clear
                 pricing. No pressure to sign.
               </div>
@@ -250,12 +260,12 @@ export default function ConsultFlow() {
                 <button
                   type="button"
                   onClick={() => setStep("time")}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#e08a0b] px-8 text-[16px] font-bold text-white transition-colors hover:bg-[#c97a06]"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#ffa62a] px-8 text-[16px] font-bold text-[#2a1a04] transition-colors hover:bg-[#ffb84d]"
                 >
                   Choose a time <ArrowRight className="size-4" />
                 </button>
                 {choice.learnMore && (
-                  <Link to={choice.learnMore} className="text-center text-[15px] font-semibold text-[#6b6b6b] underline-offset-4 hover:underline sm:px-4">
+                  <Link to={choice.learnMore} className="text-center text-[15px] font-semibold text-[#a3a3a3] underline-offset-4 hover:underline sm:px-4">
                     Learn more about this service
                   </Link>
                 )}
@@ -264,15 +274,25 @@ export default function ConsultFlow() {
           )}
 
           {step === "time" && (
+            <TimePicker
+              onPick={(start) => {
+                setSlot(start);
+                setStep("details");
+              }}
+            />
+          )}
+
+          {step === "details" && slot && (
             <div>
-              <h3 className="text-[20px] font-bold">Select a Date & Time</h3>
+              <h3 className="text-[20px] font-bold">Enter your details</h3>
               <CalBooking
-                key={choice?.id}
+                key={slot}
                 layout="month_view"
-                theme="light"
+                theme="dark"
                 hideDetails
                 notes={notes}
-                className="-mx-2 mt-2 min-h-[520px] sm:-mx-4"
+                slot={slot}
+                className="-mx-2 mt-2 min-h-[480px] sm:-mx-4"
               />
             </div>
           )}
